@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/images/logos/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Web site created using create-react-app"
+    />
+    <link rel="apple-touch-icon" href="/images/logos/logo.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <title>Wasily Technology</title>
+    <link rel="stylesheet" href="mainPageLoader.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Loader UI -->
+    <div id="mainPageLoader">
+      <span class="getLoader"></span>
+    </div>
+
+    <script>
+      // ✅ Register service worker from PUBLIC folder
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/sw.js")
+            .then(() => console.log("✅ Service Worker registered"))
+            .catch((err) =>
+              console.error("❌ SW registration failed:", err)
+            );
+        });
+      }
+
+      // ✅ Hide loader when React app mounts
+      function checkReactLoaded() {
+        const rootElement = document.getElementById("root");
+        if (rootElement && rootElement.hasChildNodes()) {
+          document.getElementById("mainPageLoader").style.visibility =
+            "hidden";
+        } else {
+          setTimeout(checkReactLoaded, 100);
+        }
+      }
+      document.addEventListener("DOMContentLoaded", checkReactLoaded);
+    </script>
+  </body>
+</html>
