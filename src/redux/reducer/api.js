@@ -48,6 +48,8 @@ const initialState = {
     // Show bill Details
     ShowBillDetails: `${web}dashboard/property/billDetails`,
 
+    Summary: `${web}dashboard/summary`,
+
     
 
 };
